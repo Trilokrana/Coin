@@ -1,103 +1,102 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FaBitcoin } from "react-icons/fa";
+import { FaRegNewspaper } from "react-icons/fa6";
+
+const Navbar = () => {
+  const pathname = usePathname();
+  const navLinks = [
+    { href: "/coin", label: "Coin", icon: <FaBitcoin className="h-5 w-5" /> },
+    {
+      href: "/news",
+      label: "News",
+      icon: <FaRegNewspaper className="h-5 w-5" />,
+    },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-gray-950/30 backdrop-blur-lg">
+      <nav className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-xl font-bold text-white"
+        >
+          <FaBitcoin className="h-7 w-7 text-yellow-400" />
+          <span className="hidden sm:inline">CoinNews</span>
+        </Link>
+
+        <div className="flex items-center gap-x-2 sm:gap-x-4">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                  isActive
+                    ? "bg-yellow-400 text-yellow-300"
+                    : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                }`}
+              >
+                {link.icon}
+                <span className="hidden md:inline">{link.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </header>
+  );
+};
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gray-950 text-white">
+      <Navbar />
+      <main className="container mx-auto flex flex-col items-center justify-center px-4 py-20 text-center sm:py-32">
+        <div className="mb-8 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-4 py-1.5 text-sm text-yellow-300">
+          Your All-in-One Crypto Hub
+        </div>
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+          Welcome to <span className="text-yellow-400">CoinNews</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-400">
+          Stay updated with the latest cryptocurrency prices and breaking news
+          from the financial world. Choose a category below to get started.
+        </p>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="mt-12 grid w-full max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
+          <Link
+            href="/coin"
+            className="group rounded-xl border border-white/10 bg-white/5 p-8 transition-all duration-300 hover:border-yellow-400/50 hover:bg-white/10"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-400/10 text-yellow-300 transition-colors group-hover:bg-yellow-400/20">
+              <FaBitcoin className="h-7 w-7" />
+            </div>
+            <h2 className="text-2xl font-bold">Crypto Coins</h2>
+            <p className="mt-2 text-gray-400">
+              Track real-time prices, market caps, and historical data for
+              thousands of cryptocurrencies.
+            </p>
+          </Link>
+
+          <Link
+            href="/news"
+            className="group rounded-xl border border-white/10 bg-white/5 p-8 transition-all duration-300 hover:border-yellow-400/50 hover:bg-white/10"
           >
-            Read our docs
-          </a>
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-400/10 text-yellow-300 transition-colors group-hover:bg-yellow-400/20">
+              <FaRegNewspaper className="h-7 w-7" />
+            </div>
+            <h2 className="text-2xl font-bold">Financial News</h2>
+            <p className="mt-2 text-gray-400">
+              Get the latest headlines and in-depth articles on crypto, markets,
+              and the global economy.
+            </p>
+          </Link>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
