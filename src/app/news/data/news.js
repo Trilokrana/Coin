@@ -198,7 +198,7 @@ export const topRatedArticles = [
     imageUrl:
       "https://images.pexels.com/photos/2519392/pexels-photo-2519392.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
     author: {
-      name: "Elena Rodriguez",
+      name: "Elena Rod",
       avatarUrl: "https://i.pravatar.cc/150?u=elena",
     },
     publishDate: "Sep 11, 2025",
@@ -209,7 +209,7 @@ export const topRatedArticles = [
     imageUrl:
       "https://images.pexels.com/photos/3771089/pexels-photo-3771089.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
     author: {
-      name: "Dr. Marcus Thorne",
+      name: "Dr. Marcus",
       avatarUrl: "https://i.pravatar.cc/150?u=marcus",
     },
     publishDate: "Sep 10, 2025",

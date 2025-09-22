@@ -10,7 +10,7 @@ import {
   topRatedArticles,
 } from "../news/data/news";
 
-import { Card, CardContent } from "@/components/ui/card";
+import { Card} from "@/components/ui/card";
 import { Search, Menu, X } from "lucide-react";
 
 const SectionHeader = ({ title }) => (
@@ -95,46 +95,55 @@ const Navbar = () => {
 };
 
 const LatestArticleCard = ({ article }) => (
-  <Card className="overflow-hidden group hover:shadow-xl transition-shadow duration-300">
-    <CardContent className="p-0">
-      <img
-        src={article.imageUrl}
-        alt={article.title}
-        className="w-full h-40 object-cover"
-      />
-      <div className="p-4">
-        <h3 className="font-bold text-lg text-gray-800 group-hover:text-red-600 transition-colors mb-2 leading-tight">
-          {article.title}
-        </h3>
-        <p className="text-sm text-gray-500">{article.publishDate}</p>
-      </div>
-    </CardContent>
-  </Card>
-);
-
-const TopRatedArticleCard = ({ article }) => (
-  <Card className="overflow-hidden group hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row">
+  <Card className="relative overflow-hidden group rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out h-64 border-none">
     <img
       src={article.imageUrl}
       alt={article.title}
-      className="w-full md:w-2/5 h-48 md:h-56 object-cover"
+      className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
     />
-    <CardContent className="p-6 flex flex-col justify-center">
-      <h3 className="font-bold text-xl text-gray-800 group-hover:text-red-600 transition-colors mb-4">
+    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+    <div className="absolute bottom-0 left-0 right-0 p-4">
+      <h3 className="font-bold text-lg text-white transition-colors mb-1 leading-tight drop-shadow-md">
         {article.title}
       </h3>
-      <div className="flex items-center">
+      <p className="text-sm text-gray-200 drop-shadow-md">
+        {article.publishDate}
+      </p>
+    </div>
+  </Card>
+);
+
+
+const TopRatedArticleCard = ({ article }) => (
+  <Card className="w-full p-0 bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group flex flex-col h-full border">
+    <div className=" relative h-48 overflow-hidden">
+      <img
+        src={article.imageUrl}
+        alt={article.title}
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+    </div>
+
+    <div className="px-3 pb-2 flex flex-col flex-grow">
+      <div className="flex items-center mb-4 text-sm">
         <img
           src={article.author.avatarUrl}
           alt={article.author.name}
-          className="w-10 h-10 rounded-full mr-4"
+          className="w-8 h-8 rounded-full mr-3"
         />
-        <div>
-          <p className="font-semibold text-gray-700">{article.author.name}</p>
-          <p className="text-sm text-gray-500">{article.publishDate}</p>
-        </div>
+        <p className="text-gray-600">
+          <span className="font-semibold text-gray-800">
+            {article.author.name}
+          </span>
+          <span className="mx-2 text-gray-300">|</span>
+          {article.publishDate}
+        </p>
       </div>
-    </CardContent>
+
+      <h3 className="font-bold text-lg text-gray-900 leading-tight mb-2 group-hover:text-red-600 transition-colors">
+        {article.title}
+      </h3>
+    </div>
   </Card>
 );
 
@@ -178,10 +187,12 @@ const News = () => {
 
           <div className="mt-16">
             <SectionHeader title="Top Rated Articles" />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {topRatedArticles.map((article) => (
-                <TopRatedArticleCard key={article.id} article={article} />
-              ))}
+            <div className="max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {topRatedArticles.map((article) => (
+                  <TopRatedArticleCard key={article.id} article={article} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -28,7 +28,7 @@ const HeroCarousel = () => {
         <CarouselContent>
           {carouselArticles.map((article) => (
             <CarouselItem key={article.id}>
-              <div className="relative h-[300px] md:h-[500px] rounded-lg overflow-hidden">
+              <div className="relative h-[300px] md:h-[550px] rounded-lg overflow-hidden">
                 <img
                   src={article.imageUrl}
                   alt={article.title}
